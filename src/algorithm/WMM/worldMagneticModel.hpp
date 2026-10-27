@@ -31,7 +31,7 @@ class TimedMagneticModel {
         std::array<float, StaticMagneticModel::numberOfTerms> mainFieldCoefficientsH = {}; /* Gauss coefficients of main geomagnetic model (nT) */
         std::array<float, StaticMagneticModel::numberOfTerms> secularVarCoefficientsG = {}; /* Gauss coefficients of secular geomagnetic model (nT/yr) */
         std::array<float, StaticMagneticModel::numberOfTerms> secularVarCoefficientsH = {}; /* Gauss coefficients of secular geomagnetic model (nT/yr) */
-        // int secularVariation = 0; // Whether or not the magnetic secular variation vector will be needed by program // to be removed
+        // int secularVariation = 0; // Whether or not the magnetic secular variation vector will be needed by program // to be removed?
         int year = 0;
         int month = 0;
         int day = 0;

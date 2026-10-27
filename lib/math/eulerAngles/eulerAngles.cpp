@@ -15,12 +15,12 @@ EulerAngles::EulerAngles(const double rollValue, const double pitchValue, const 
 {}
 
 double EulerAngles::radiansToDegrees(const double radians) {
-    constexpr double radiansToDegreesConversionRate = 180.0 / Constants::pi;
+    constexpr double radiansToDegreesConversionRate = 180.0 / math::pi;
     return radians * radiansToDegreesConversionRate;
 }
 
 double EulerAngles::degreesToRadians(const double degrees) {
-    constexpr double degreesToRadiansConversionRate = Constants::pi / 180.0;
+    constexpr double degreesToRadiansConversionRate = math::pi / 180.0;
     return degrees * degreesToRadiansConversionRate;
 }
 

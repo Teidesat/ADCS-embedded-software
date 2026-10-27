@@ -13,56 +13,56 @@ void test_convertRadiansToDegrees_0degrees() {
     const double radians = 0.0;
     const double expectedDegrees = 0.0;
     const double degrees = math::EulerAngles::radiansToDegrees(radians);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedDegrees, degrees);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedDegrees, degrees);
 }
 
 void test_convertRadiansToDegrees_90degrees() {
     const double radians = 1.5707963267948966;
     const double expectedDegrees = 90.0;
     const double degrees = math::EulerAngles::radiansToDegrees(radians);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedDegrees, degrees);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedDegrees, degrees);
 }
 
 void test_convertRadiansToDegrees_180degrees() {
-    const double radians = math::Constants::pi;
+    const double radians = math::pi;
     const double expectedDegrees = 180.0;
     const double degrees = math::EulerAngles::radiansToDegrees(radians);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedDegrees, degrees);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedDegrees, degrees);
 }
 
 void test_convertRadiansToDegrees_270degrees() {
     const double radians = 4.7123889803846897;
     const double expectedDegrees = 270.0;
     const double degrees = math::EulerAngles::radiansToDegrees(radians);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedDegrees, degrees);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedDegrees, degrees);
 }
 
 void test_convertRadiansToDegrees_360degrees() {
-    const double radians = math::Constants::pi * 2;
+    const double radians = math::pi * 2;
     const double expectedDegrees = 360.0;
     const double degrees = math::EulerAngles::radiansToDegrees(radians);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedDegrees, degrees);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedDegrees, degrees);
 }
 
 void test_convertRadiansToDegrees_361degrees() {
     const double radians = 6.3006385996995298;
     const double expectedDegrees = 361.0;
     const double degrees = math::EulerAngles::radiansToDegrees(radians);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedDegrees, degrees);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedDegrees, degrees);
 }
 
 void test_convertRadiansToDegrees_negative90degrees() {
     const double radians = -1.5707963267948966;
     const double expectedDegrees = -90.0;
     const double degrees = math::EulerAngles::radiansToDegrees(radians);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedDegrees, degrees);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedDegrees, degrees);
 }
 
 void test_convertRadiansToDegrees_negative361degrees() {
     const double radians = -6.3006385996995298;
     const double expectedDegrees = -361.0;
     const double degrees = math::EulerAngles::radiansToDegrees(radians);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedDegrees, degrees);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedDegrees, degrees);
 }
 
 
@@ -83,10 +83,10 @@ void test_eulerAnglesToQuaternion_levelFlight() {
     const double expectedY = 0.0;
     const double expectedZ = 0.0;
     
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedW, quaternion.w);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedX, quaternion.x);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedY, quaternion.y);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedZ, quaternion.z);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedW, quaternion.w);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedX, quaternion.x);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedY, quaternion.y);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedZ, quaternion.z);
 }
 
 
@@ -111,12 +111,12 @@ void test_quaternionToEulerAngles_levelFlight() {
     const double expectedPitchDegrees = 0.0;
     const double expectedYawDegrees = 0.0;
  
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
 }
 
 void test_quaternionToEulerAngles_90RightRoll() { // is this to the right?
@@ -134,12 +134,12 @@ void test_quaternionToEulerAngles_90RightRoll() { // is this to the right?
     const double expectedPitchDegrees = 0.0;
     const double expectedYawDegrees = 0.0;
 
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
 }
 
 void test_quaternionToEulerAngles_90LeftRoll() { // is this to the left?
@@ -157,12 +157,12 @@ void test_quaternionToEulerAngles_90LeftRoll() { // is this to the left?
     const double expectedPitchDegrees = 0.0;
     const double expectedYawDegrees = 0.0;
 
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
 }
 
 void test_quaternionToEulerAngles_invertedFlight() {
@@ -173,19 +173,19 @@ void test_quaternionToEulerAngles_invertedFlight() {
     const math::Quaternion quaternion(w, x, y, z);
     const math::EulerAngles eulerAngles = quaternion.toEulerAngles();
 
-    const double expectedRollRadians = math::Constants::pi;
+    const double expectedRollRadians = math::pi;
     const double expectedPitchRadians = 0.0;
     const double expectedYawRadians = 0.0;
     const double expectedRollDegrees = 180.0;
     const double expectedPitchDegrees = 0.0;
     const double expectedYawDegrees = 0.0;
 
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
 }
 
 void test_quaternionToEulerAngles_90DegreesPitchUp() {
@@ -203,12 +203,12 @@ void test_quaternionToEulerAngles_90DegreesPitchUp() {
     const double expectedPitchDegrees = 90.0;
     const double expectedYawDegrees = 0.0;
 
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
 }
 
 void test_quaternionToEulerAngles_90DegreesPitchDown() {
@@ -226,12 +226,12 @@ void test_quaternionToEulerAngles_90DegreesPitchDown() {
     const double expectedPitchDegrees = -90.0;
     const double expectedYawDegrees = 0.0;
 
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
 }
 
 void test_quaternionToEulerAngles_90DegreesPitchUp_45Yaw() {
@@ -249,12 +249,12 @@ void test_quaternionToEulerAngles_90DegreesPitchUp_45Yaw() {
     const double expectedPitchDegrees = 90.0;
     const double expectedYawDegrees = 45.0;
 
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
 }
 
 void test_quaternionToEulerAngles_20degreesRoll_15DegreesPitchUp_5degreesYaw() {
@@ -272,12 +272,12 @@ void test_quaternionToEulerAngles_20degreesRoll_15DegreesPitchUp_5degreesYaw() {
     const double expectedPitchDegrees = 15;
     const double expectedYawDegrees = 5;
 
-    //TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
-    //TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
-    //TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
+    //TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollRadians, eulerAngles.roll);
+    //TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchRadians, eulerAngles.pitch);
+    //TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawRadians, eulerAngles.yaw);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedRollDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.roll));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedPitchDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.pitch));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedYawDegrees, math::EulerAngles::radiansToDegrees(eulerAngles.yaw));
 }
 
 void setUp() {}

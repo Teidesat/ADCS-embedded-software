@@ -31,7 +31,7 @@ math::Quaternion AttitudeAlgorithm::calculateAngularVelocitiesAttitude(const mat
                                       angularVelocities.y * angularVelocities.y + 
                                       angularVelocities.z * angularVelocities.z);
 
-    if (magnitude <= math::Constants::doubleComparisonThreshold) {return attitudeQuaternion;}
+    if (magnitude <= math::doubleComparisonThreshold) {return attitudeQuaternion;}
 
     const float halfAngle = 0.5;
     const float halftheta = magnitude * deltaTime * halfAngle;

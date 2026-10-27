@@ -76,16 +76,16 @@ void loop() {
     math::Quaternion attitudeQuaternion = attitudeAlgorithm.getAttitude();
     math::EulerAngles attitudeEulerAngles = attitudeQuaternion.toEulerAngles();
 
-    std::string luxTeleplot = ">lux: " + std::to_string(ins.getSunSensor().getLux());
-    std::string gyroXteleplot = ">gyroX: " + std::to_string(ins.getIMU().getGyroscopes().x);
-    std::string gyroYteleplot = ">gyroY: " + std::to_string(ins.getIMU().getGyroscopes().y);
-    std::string gyroZteleplot = ">gyroZ: " + std::to_string(ins.getIMU().getGyroscopes().z);
-    std::string gyroXclampedTeleplot = ">gyroXclamped: " + std::to_string(clampedGyroscopeX);
-    std::string gyroYclampedTeleplot = ">gyroYclamped: " + std::to_string(clampedGyroscopeY);
-    std::string gyroZclampedTeleplot = ">gyroZclamped: " + std::to_string(clampedGyroscopeZ);
+    //std::string luxTeleplot = ">lux: " + std::to_string(ins.getSunSensor().getLux());
+    //std::string gyroXteleplot = ">gyroX: " + std::to_string(ins.getIMU().getGyroscopes().x);
+    //std::string gyroYteleplot = ">gyroY: " + std::to_string(ins.getIMU().getGyroscopes().y);
+    //std::string gyroZteleplot = ">gyroZ: " + std::to_string(ins.getIMU().getGyroscopes().z);
+    //std::string gyroXclampedTeleplot = ">gyroXclamped: " + std::to_string(clampedGyroscopeX);
+    //std::string gyroYclampedTeleplot = ">gyroYclamped: " + std::to_string(clampedGyroscopeY);
+    //std::string gyroZclampedTeleplot = ">gyroZclamped: " + std::to_string(clampedGyroscopeZ);
     std::string rollTeleplot = ">roll: " + std::to_string(math::EulerAngles::radiansToDegrees(attitudeEulerAngles.roll));
-    std::string pitchTeleplot = ">pitch: " + std::to_string(math::EulerAngles::radiansToDegrees(attitudeEulerAngles.pitch));
-    std::string yawTeleplot = ">yaw: " + std::to_string(math::EulerAngles::radiansToDegrees(attitudeEulerAngles.yaw));
+    //std::string pitchTeleplot = ">pitch: " + std::to_string(math::EulerAngles::radiansToDegrees(attitudeEulerAngles.pitch));
+    //std::string yawTeleplot = ">yaw: " + std::to_string(math::EulerAngles::radiansToDegrees(attitudeEulerAngles.yaw));
 
     //Serial.println(luxTeleplot.c_str());
     //Serial.println(gyroXteleplot.c_str());
@@ -94,10 +94,10 @@ void loop() {
     //Serial.println(gyroXclampedTeleplot.c_str());
     //Serial.println(gyroYclampedTeleplot.c_str());
     //Serial.println(gyroZclampedTeleplot.c_str());
-    //Serial.println(rollTeleplot.c_str());
+    Serial.println(rollTeleplot.c_str());
     //Serial.println(pitchTeleplot.c_str());
     //Serial.println(yawTeleplot.c_str());
 
-    Serial.println(ADCS::quaternionToJson(attitudeQuaternion).c_str());
+    //Serial.println(ADCS::quaternionToJson(attitudeQuaternion).c_str());
     //Serial.println(eulerAnglesToJson(attitudeEulerAngles).c_str());
 }

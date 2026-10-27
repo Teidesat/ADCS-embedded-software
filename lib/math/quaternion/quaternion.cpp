@@ -103,10 +103,10 @@ EulerAngles Quaternion::toEulerAngles() const { // keep function in the cubesat?
     double yaw = 0.0; // YAW (Z-axis): Calculate initially as -180 to 180
 
     const double pitchSine = 2.0 * (w * y - z * x);
-    constexpr double gimbalLockThreshold = 1.0 - Constants::doubleComparisonThreshold;
+    constexpr double gimbalLockThreshold = 1.0 - math::doubleComparisonThreshold;
 
     if (std::fabs(pitchSine) >= gimbalLockThreshold) {
-        pitch = std::copysign(Constants::pi / 2.0, pitchSine);
+        pitch = std::copysign(math::pi / 2.0, pitchSine);
         roll = 0;
         yaw = 2.0 * std::copysign(1.0, pitchSine) * std::atan2(z, w);
     } 
@@ -122,7 +122,7 @@ EulerAngles Quaternion::toEulerAngles() const { // keep function in the cubesat?
         yaw = std::atan2(yawNumerator, yawDenumerator);
     }
 
-    if (yaw < 0) {yaw += 2.0 * Constants::pi;} // Wrap Yaw for display (0 to 360 degrees)
+    if (yaw < 0) {yaw += 2.0 * math::pi;} // Wrap Yaw for display (0 to 360 degrees)
 
     return EulerAngles(roll, pitch, yaw);
 }

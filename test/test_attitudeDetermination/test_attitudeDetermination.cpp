@@ -16,7 +16,7 @@ void test_suite_attitudeDetermination() {
     ADCS::AttitudeAlgorithm attitudeAlgorithm;
     attitudeAlgorithm.update(accelerometers, gyroscopes, magnetometers, lux, deltatime);
 
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, 0.0f, 0.0f);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, 0.0f, 0.0f);
 }
 
 void setUp() {}

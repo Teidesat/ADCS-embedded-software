@@ -12,7 +12,7 @@ void test_worldMagneticModel_decimalDate2025() {
     const int month = 1;
     const int year = 2025;
     const float result = 2025.0;
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, result, WMM::dateToYears(day, month, year, WMM::StaticMagneticModel::epoch));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, result, WMM::dateToYears(day, month, year, WMM::StaticMagneticModel::epoch));
 }
 
 void test_worldMagneticModel_decimalDate2026() {
@@ -20,7 +20,7 @@ void test_worldMagneticModel_decimalDate2026() {
     const int month = 1;
     const int year = 2026;
     const float result = 2026.0;
-    TEST_ASSERT_DOUBLE_WITHIN(math::Constants::doubleComparisonThreshold, result, WMM::dateToYears(day, month, year, WMM::StaticMagneticModel::epoch));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, result, WMM::dateToYears(day, month, year, WMM::StaticMagneticModel::epoch));
 }
 
 // test world magnetic model
@@ -49,7 +49,7 @@ void test_worldMagneticModel_calculatePointMagneticField() {
 
     WMM::GeomagneticElements geomagneticElements = WMM::calculatePointMagneticField(latitude, longitude, altitude, year, moth, day);
 
-    TEST_ASSERT_FLOAT_WITHIN(math::Constants::doubleComparisonThreshold, 6521.6, geomagneticElements.X);
+    TEST_ASSERT_FLOAT_WITHIN(math::doubleComparisonThreshold, 6521.6, geomagneticElements.X);
 }
 
 

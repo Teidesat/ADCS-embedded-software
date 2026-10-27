@@ -12,7 +12,7 @@ math::Matrix<3, 1> normalizeVector(const math::Matrix<3, 1>& inputVector) {
     const double magnitude = std::sqrt(std::pow(inputVector.at(0, 0), 2) + std::pow(inputVector.at(1, 0), 2) + std::pow(inputVector.at(2, 0), 2));
     
     // change function so there is only one return?
-    if (magnitude < math::Constants::doubleComparisonThreshold) {return inputVector;} // Return as is if too small to normalize
+    if (magnitude < math::doubleComparisonThreshold) {return inputVector;} // Return as is if too small to normalize
     return inputVector.multiply(1.0f / magnitude);
 }
 
@@ -89,7 +89,7 @@ math::Quaternion QUEST(const math::Vector3d accelerometerBody,
     double qy = 0.0;
     double qz = 0.0;
 
-    if (std::abs(davenportDeterminant) < 1e-6f) { // change to math::Constants::doubleComparisonThreshold
+    if (std::abs(davenportDeterminant) < 1e-6f) { // change to math::doubleComparisonThreshold
         return math::Quaternion(qw, qx, qy, qz);
     }
 
