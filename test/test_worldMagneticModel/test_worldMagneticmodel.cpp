@@ -5,25 +5,75 @@
 
 #include "../../lib/math/constants.hpp"
 
-// test decimal date
 
-void test_worldMagneticModel_decimalDate2025() {
+
+// convert geodetic coordinates to spherical coordinates
+
+void test_worldMagneticModel_convertGeodeticCoordinatesToSphericalCoordinates() {
+    const float altitude = 0.0;
+    const float latitude = 80.0; // correct result?
+    const float longitude = 0.0;
+
+    WMM::GeodeticCoordinates geodeticCoordinates(longitude, latitude, altitude);
+    WMM::SphericalCoordinates sphericalCoordinates = WMM::convertGeodeticCoordinatesToSphericalCoordinates(geodeticCoordinates);
+
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, 80.0, sphericalCoordinates.latitude);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, 0.0, sphericalCoordinates.longitude);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, 0.0, sphericalCoordinates.longitude);
+}
+
+// convert date to decimal year
+
+void test_worldMagneticModel_dateToDecimalYear2025january1st() {
     const int day = 1;
     const int month = 1;
     const int year = 2025;
     const float result = 2025.0;
-    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, result, WMM::dateToYears(day, month, year, WMM::StaticMagneticModel::epoch));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, result, WMM::dateToDecimalYear(day, month, year));
 }
 
-void test_worldMagneticModel_decimalDate2026() {
+void test_worldMagneticModel_dateToDecimalYear2025july2nd() {
+    const int day = 3;
+    const int month = 7;
+    const int year = 2025;
+    const float result = 2025.5; // correct result?
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, result, WMM::dateToDecimalYear(day, month, year));
+}
+
+void test_worldMagneticModel_dateToDecimalYear2026december31st() {
+    const int day = 31;
+    const int month = 12;
+    const int year = 2025;
+    const float result = 2026.0; // correct result?
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, result, WMM::dateToDecimalYear(day, month, year));
+}
+
+void test_worldMagneticModel_dateToDecimalYear2026january1st() {
     const int day = 1;
     const int month = 1;
     const int year = 2026;
     const float result = 2026.0;
-    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, result, WMM::dateToYears(day, month, year, WMM::StaticMagneticModel::epoch));
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, result, WMM::dateToDecimalYear(day, month, year));
 }
 
-// test world magnetic model
+
+
+// calculate timely modified coefficients
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// world magnetic model
 
 void test_worldMagneticModel_calculatePointMagneticField() {
 
@@ -59,9 +109,14 @@ void tearDown() {}
 void setup() {
     UNITY_BEGIN();
 
-    // test decimal date
-    RUN_TEST(test_worldMagneticModel_decimalDate2025);
-    RUN_TEST(test_worldMagneticModel_decimalDate2026);
+    // convert geodetic coordinates to spherical coordinates
+    RUN_TEST(test_worldMagneticModel_convertGeodeticCoordinatesToSphericalCoordinates);
+
+    // convert date to decimal year
+    RUN_TEST(test_worldMagneticModel_dateToDecimalYear2025january1st);
+    RUN_TEST(test_worldMagneticModel_dateToDecimalYear2025july2nd);
+    RUN_TEST(test_worldMagneticModel_dateToDecimalYear2026december31st);
+    RUN_TEST(test_worldMagneticModel_dateToDecimalYear2026january1st);
 
     // test world magnetic model
     RUN_TEST(test_worldMagneticModel_calculatePointMagneticField);

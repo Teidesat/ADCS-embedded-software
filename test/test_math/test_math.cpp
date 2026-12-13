@@ -65,9 +65,14 @@ void test_convertRadiansToDegrees_negative361degrees() {
     TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedDegrees, degrees);
 }
 
-
 // convert degrees to radians
 
+void test_convertDegreesToRadians_() { // finish test?
+    const double radians = -6.3006385996995298;
+    const double expectedDegrees = -361.0;
+    const double degrees = math::EulerAngles::radiansToDegrees(radians);
+    TEST_ASSERT_DOUBLE_WITHIN(math::doubleComparisonThreshold, expectedDegrees, degrees);
+}
 
 // convert euler angles to quaternions
 
@@ -297,7 +302,10 @@ void setup() {
     RUN_TEST(test_convertRadiansToDegrees_361degrees);
     RUN_TEST(test_convertRadiansToDegrees_negative90degrees);
     RUN_TEST(test_convertRadiansToDegrees_negative361degrees);
+
     // convert degrees to radians
+    RUN_TEST(test_convertDegreesToRadians_);
+
     // convert euler angles to quaternions
     RUN_TEST(test_eulerAnglesToQuaternion_levelFlight);
 

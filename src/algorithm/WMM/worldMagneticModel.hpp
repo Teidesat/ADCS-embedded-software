@@ -1,55 +1,49 @@
 #pragma once
 
-#include "constants/staticMagneticModel.hpp"
-#include "../../lib/math/vector3d/vector3d.hpp"
-
 #include <array>
+#include "constants/staticMagneticModel.hpp"
 
 namespace WMM {
 
 class GeodeticCoordinates {
     public:
-        float longitude; //lambda?
-        float latitude; // phi?
-        float heightAboveEllipsoid; //height above the ellipsoid (HaE)?
-        // float HeightAboveGeoid; height above the EGM96 geoid model remove?
-
-        // in all class constructors use new for the function parameter?
-        GeodeticCoordinates(const float newLongitude, const float newLatitude, const float newHeightAboveEllipsoid);  // use new for the constructor parameters names?
+        double longitude; //lambda?
+        double latitude; // phi?
+        double heightAboveEllipsoid; //height above the ellipsoid (HaE)?
+        GeodeticCoordinates(const float newLongitude, const float newLatitude, const float newHeightAboveEllipsoid);  // use nameofvarNew or nameofvarValue for the constructor parameters names?
 };
 
 class SphericalCoordinates {
     public:    
-        float longitude = 0.0; //lambda?
-        float latitude = 0.0; //phig?
-        float radius = 0.0; //r?
+        double longitude = 0.0; //lambda?
+        double latitude = 0.0; //phig?
+        double radius = 0.0; //r?
+        SphericalCoordinates(const double newLongitude, const double newLatitude, const double newRadius);
 };
-// convert into template with numberOfterms as T?
+
 class TimedMagneticModel {
     public:
-        std::array<float, StaticMagneticModel::numberOfTerms> mainFieldCoefficientsG = {}; /* Gauss coefficients of main geomagnetic model (nT) */
-        std::array<float, StaticMagneticModel::numberOfTerms> mainFieldCoefficientsH = {}; /* Gauss coefficients of main geomagnetic model (nT) */
-        std::array<float, StaticMagneticModel::numberOfTerms> secularVarCoefficientsG = {}; /* Gauss coefficients of secular geomagnetic model (nT/yr) */
-        std::array<float, StaticMagneticModel::numberOfTerms> secularVarCoefficientsH = {}; /* Gauss coefficients of secular geomagnetic model (nT/yr) */
-        // int secularVariation = 0; // Whether or not the magnetic secular variation vector will be needed by program // to be removed?
+        std::array<double, StaticMagneticModel::numberOfTerms> mainFieldCoefficientsG = {}; // Gauss coefficients of main geomagnetic model (nT)
+        std::array<double, StaticMagneticModel::numberOfTerms> mainFieldCoefficientsH = {}; // Gauss coefficients of main geomagnetic model (nT)
+
         int year = 0;
         int month = 0;
         int day = 0;
 };
 
-// convert into template with numberOfterms as T?
+
 class SphericalHarmonicVariables {
     public:
-        std::array<float, StaticMagneticModel::numberOfTerms + 1> relativeRadiusPower; // is it nmax or numberofterms, and +1 should be added?
-        std::array<float, StaticMagneticModel::numberOfTerms + 1> cosMlambda;
-        std::array<float, StaticMagneticModel::numberOfTerms + 1> sinMlambda;
+        std::array<double, StaticMagneticModel::nMax + 1> relativeRadiusPower;
+        std::array<double, StaticMagneticModel::nMax + 1> cosMlambda;
+        std::array<double, StaticMagneticModel::nMax + 1> sinMlambda;
 };
 
-// convert into template with numberOfterms as T?
+
 class LegendreFunction {
     public:
-        std::array<float, StaticMagneticModel::numberOfTerms + 1> Pcup;
-        std::array<float, StaticMagneticModel::numberOfTerms + 1> derivedPcup;
+        std::array<double, StaticMagneticModel::numberOfTerms + 1> Pcup;
+        std::array<double, StaticMagneticModel::numberOfTerms + 1> derivedPcup;
 };
 
 class MagneticResults {
@@ -71,30 +65,47 @@ class GeomagneticElements {
 };
 
 SphericalCoordinates convertGeodeticCoordinatesToSphericalCoordinates(const GeodeticCoordinates& geodeticCoordinates);
-float dateToYears(const int day, const int month, const int year, const float epoch);
-TimedMagneticModel timelyModifyCoefficients(const int day, const int month, const int year);
-        
+
+double dateToDecimalYear(const int day, const int month, const int year);
+
+TimedMagneticModel timelyModifyMagneticModelCoefficients(const int day, const int month, const int year);
+
 SphericalHarmonicVariables computeSphericalHarmonicVariables(const SphericalCoordinates& CoordSpherical);
-        
-LegendreFunction computePcupLow(const float sineOfLatitude);
-LegendreFunction computePcupHigh(const float sineOfLatitude);
+
+
+LegendreFunction computePcupLow(const double sineOfLatitude, const double cosineOfLatitude);
+LegendreFunction computePcupHigh(const double sineOfLatitude, const double cosineOfLatitude);
+
 LegendreFunction computedAssociatedLegendreFunction(const SphericalCoordinates& sphericalCoordinates);
 
-float summationSpecial(const TimedMagneticModel& timedMagneticModel, 
-                       const SphericalHarmonicVariables& spericalHarmonicVariables, 
+
+float summationSpecial(const TimedMagneticModel& timedMagneticModel,
+                       const SphericalHarmonicVariables& spericalHarmonicVariables,
                        const SphericalCoordinates& sphericalCoordinates);
-MagneticResults summation(const TimedMagneticModel& timedMagneticModel, 
-                          const LegendreFunction& legendreFunction, 
-                          const SphericalHarmonicVariables& spericalHarmonicVariables, 
+
+MagneticResults summation(const TimedMagneticModel& timedMagneticModel,
+                          const LegendreFunction& legendreFunction,
+                          const SphericalHarmonicVariables& spericalHarmonicVariables,
                           const SphericalCoordinates& sphericalCoordinates);
         
-MagneticResults rotateMagneticVector(const SphericalCoordinates& sphericalCoordinates, const GeodeticCoordinates& geodeticCoordinates, const MagneticResults& magneticResultsInput);
+MagneticResults rotateMagneticVector(const SphericalCoordinates& sphericalCoordinates,
+                                     const GeodeticCoordinates& geodeticCoordinates,
+                                     const MagneticResults& magneticResultsInput);
+                                     
 GeomagneticElements calculateGeoMagneticElements(const MagneticResults& magneticResultsGeo);
 
 GeomagneticElements calculateGeomagneticError(const double H);
 
-GeomagneticElements calculateGeomagneticResults(const TimedMagneticModel& timedMagneticModel, const SphericalCoordinates& CoordSpherical, const GeodeticCoordinates& CoordGeodetic);
+GeomagneticElements calculateGeomagneticResults(const TimedMagneticModel& timedMagneticModel,
+                                                const SphericalCoordinates& CoordSpherical,
+                                                const GeodeticCoordinates& CoordGeodetic);
 
-GeomagneticElements calculatePointMagneticField(const float latitude, const float longitude,const float altitude,const int year, const int month,const int day);
+
+GeomagneticElements calculatePointMagneticField(const double latitude,
+                                                const double longitude,
+                                                const double altitude,
+                                                const int year,
+                                                const int month,
+                                                const int day);
 
 }
