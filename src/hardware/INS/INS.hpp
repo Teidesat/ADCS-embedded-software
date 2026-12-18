@@ -32,7 +32,7 @@ class INS {
         void update();
 
         Microcontroller getMicrocontroller() const;
-        GNSS getGNSS() const;
+        UbloxNEO6M& getGNSS();
         IMU getIMU() const;
         SunSensor getSunSensor() const;
 };

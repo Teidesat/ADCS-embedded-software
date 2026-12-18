@@ -26,15 +26,15 @@ void INS::begin(const int SDApin,
     sunSensor.begin(SDApin, SCLpin, lowThreshold, highThreshold, interruptEnable, I2CclockFrequency);
 }
 
-void INS::update() {
+void INS::update() { // remove function and have everything ?
     microcontroller.update();
     sunSensor.update();
     imu.update();
-    //gnss.update();
+    //gnss.update(); // remove it?
 }
 
-Microcontroller INS::getMicrocontroller() const {return Microcontroller(microcontroller.getDeltaTime(), microcontroller.getTemperature());}
-//GNSS INS::getGNSS() const {return GNSS();}
+Microcontroller INS::getMicrocontroller() const {return Microcontroller(microcontroller.getTimestamp(), microcontroller.getDeltaTime(), microcontroller.getTemperature());}
+UbloxNEO6M& INS::getGNSS() {return gnss;}
 IMU INS::getIMU() const {return IMU(imu.getAccelerometers(), imu.getGyroscopes(), imu.getMagnetometers(), imu.getTemperature());}
 SunSensor INS::getSunSensor() const {return SunSensor(sunSensor.getALS(), sunSensor.getLux(), sunSensor.getWhite());}
 

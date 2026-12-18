@@ -2,7 +2,7 @@ import serial
 import time
 
 # --- CONFIGURATION ---
-SERIAL_PORT = 'COM3'     # Change to '/dev/ttyUSB0' or '/dev/ttyACM0' on Linux/Mac
+SERIAL_PORT = 'COM4'     # Change to '/dev/ttyUSB0' or '/dev/ttyACM0' on Linux/Mac
 BAUD_RATE = 9600         # Match this to your device's baud rate
 OUTPUT_FILE = 'serial_output.txt'
 # ---------------------

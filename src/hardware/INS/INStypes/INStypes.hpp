@@ -9,11 +9,13 @@ namespace ADCS {
 class  Microcontroller {
     private:
         int clockFrequency;
+        float timestamp;
         float deltaTime;
         float temperature;
 
     public:
-        Microcontroller(const float deltaTime, const float temperature);
+        Microcontroller(const float timestamp, const float deltaTime, const float temperature);
+        float getTimestamp() const;
         float getDeltaTime() const;
         float getTemperature() const;
 };

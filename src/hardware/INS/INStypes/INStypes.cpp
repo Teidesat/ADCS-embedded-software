@@ -2,11 +2,13 @@
 
 namespace ADCS {
 
-Microcontroller::Microcontroller(const float deltaTime, const float temperature):
+Microcontroller::Microcontroller(const float timestamp, const float deltaTime, const float temperature):
+    timestamp(timestamp),
     deltaTime(deltaTime),
     temperature(temperature)
 {}
 
+float Microcontroller::getTimestamp() const {return timestamp;}
 float Microcontroller::getDeltaTime() const {return deltaTime;}
 float Microcontroller::getTemperature() const {return temperature;}
 

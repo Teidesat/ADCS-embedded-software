@@ -16,10 +16,11 @@ void EspressifESP32WROOM32::update() {
     const unsigned long int deltaMicros = currentTimeMicros - previousTimeMicros;
     const float microsecondsToSecondsConversionRate = 1000000.0;
     
-    deltatime = (float)deltaMicros / microsecondsToSecondsConversionRate;
+    deltatime = static_cast<float>(deltaMicros) / microsecondsToSecondsConversionRate;
     previousTimeMicros = currentTimeMicros;
 }
 
 int EspressifESP32WROOM32::getClockFrequency() const {return getCpuFrequencyMhz();}
+float EspressifESP32WROOM32::getTimestamp() const {return static_cast<float>(micros()) / 1000.0;}
 float EspressifESP32WROOM32::getDeltaTime() const {return deltatime;}
 float EspressifESP32WROOM32::getTemperature() const {return temperatureRead();}

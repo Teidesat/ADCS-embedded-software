@@ -2,10 +2,10 @@
 
 class EspressifESP32WROOM32 {
     private:
-        float deltatime;
         unsigned long int previousTimeMicros = 0;
-        static const int baudRate = 9600;
+        float deltatime;
         const float clockFrequency = 160;
+        static const int baudRate = 9600;
         int timestamp;
 
     public:
@@ -13,6 +13,7 @@ class EspressifESP32WROOM32 {
         void update();
         
         int getClockFrequency() const;
+        float getTimestamp() const;
         float getDeltaTime() const; // miliseconds
         float getTemperature() const; // celsius
 };
